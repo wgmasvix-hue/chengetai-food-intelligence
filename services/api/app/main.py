@@ -2,9 +2,9 @@ import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from datetime import datetime\n\nfrom fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse\n\nfrom app.integrations.catalog import PROVIDERS\nfrom app.integrations.weather import ProviderUnavailable, climate_daily, forecast
 
 
 def configured_origins() -> list[str]:
@@ -61,3 +61,40 @@ async def platform_info() -> dict[str, str]:
         "timezone": "Africa/Harare",
         "status": "foundation",
     }
+
+
+@app.get("/api/v1/integrations")
+async def integrations() -> dict[str, object]:
+    return {"providers": PROVIDERS, "note": "A listed provider is not necessarily connected or licensed for production use."}
+
+
+@app.get("/api/v1/weather/forecast")
+async def weather_forecast(
+    latitude: float = Query(ge=-90, le=90),
+    longitude: float = Query(ge=-180, le=180),
+    days: int = Query(default=7, ge=1, le=7),
+) -> dict[str, object]:
+    try:
+        return await forecast(latitude, longitude, days)
+    except ProviderUnavailable as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+
+@app.get("/api/v1/climate/daily")
+async def climate_history(
+    latitude: float = Query(ge=-90, le=90),
+    longitude: float = Query(ge=-180, le=180),
+    start: str = Query(pattern=r"^\\d{8}$"),
+    end: str = Query(pattern=r"^\\d{8}$"),
+) -> dict[str, object]:
+    try:
+        start_date = datetime.strptime(start, "%Y%m%d").date()
+        end_date = datetime.strptime(end, "%Y%m%d").date()
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail="Dates must be valid YYYYMMDD values") from exc
+    if end_date < start_date or (end_date - start_date).days > 31:
+        raise HTTPException(status_code=422, detail="Date range must be ordered and no longer than 32 days")
+    try:
+        return await climate_daily(latitude, longitude, start, end)
+    except ProviderUnavailable as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
