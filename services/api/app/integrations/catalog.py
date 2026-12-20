@@ -1,0 +1,8 @@
+PROVIDERS = [
+    {"id": "open-meteo", "category": "weather_forecast", "status": "adapter_available", "authentication": "none_for_public_endpoint", "production_gate": "Confirm commercial plan/terms and attribution before launch", "url": "https://open-meteo.com/"},
+    {"id": "nasa-power", "category": "agroclimate_solar", "status": "adapter_available", "authentication": "none", "production_gate": "Validate parameters, temporal coverage and suitability for each agronomic use", "url": "https://power.larc.nasa.gov/"},
+    {"id": "faostat", "category": "agricultural_statistics", "status": "documented_api_not_yet_integrated", "authentication": "bearer_auth", "production_gate": "Implement auth, domain discovery, provenance and refresh jobs", "url": "https://www.fao.org/faostat/en/docs/redoc-static.html"},
+    {"id": "zimbabwe-msd", "category": "official_weather", "status": "access_pending", "authentication": "to_be_confirmed", "production_gate": "Obtain official access, warning feed terms and attribution", "url": "https://www.mec.gov.zw/"},
+    {"id": "zmx", "category": "commodity_market_data", "status": "authorised_api_access_pending", "authentication": "to_be_confirmed", "production_gate": "Obtain written API/data permission, field definitions and redistribution terms", "url": "https://zmx.co.zw/market-data/"},
+    {"id": "ama", "category": "agricultural_market_regulation", "status": "institutional_access_pending", "authentication": "to_be_confirmed", "production_gate": "Confirm data products, publication rights and current regulatory instruments", "url": "https://ama.co.zw/"},
+]
