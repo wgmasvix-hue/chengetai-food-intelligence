@@ -65,6 +65,7 @@ async def climate_daily(latitude: float, longitude: float, start: str, end: str)
         "retrieved_at": datetime.now(timezone.utc).isoformat(),
         "location": {"latitude": latitude, "longitude": longitude},
         "parameter_metadata": properties.get("parameter", {}),
+        "parameters": properties.get("parameter", {}),
         "geometry": raw.get("geometry"),
         "data_quality": "gridded_reanalysis_or_satellite_derived",
         "disclaimer": "NASA POWER gridded data are not a substitute for calibrated on-farm instruments or official local warnings.",
