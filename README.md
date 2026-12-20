@@ -39,7 +39,7 @@ The platform is being developed Zimbabwe-first, with a modular architecture that
 
 ## Repository status
 
-**This repository currently contains the product brief, architecture overview, roadmap and governance documentation. The runnable application scaffold and production services are not yet implemented.** Do not treat proposed modules as deployed features.
+**Current state:** the first runnable web and API foundations have been added on the feature branch. Authentication, database persistence, tenant isolation, offline sync, operational workflows and external integrations are not yet implemented. Do not treat proposed modules as deployed features.
 
 ## Documentation
 
