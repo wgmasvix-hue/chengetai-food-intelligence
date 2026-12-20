@@ -22,7 +22,7 @@ app = FastAPI(
     title="ChengetAi Zim API",
     version="0.1.0",
     description="Zimbabwe-first post-harvest operations and agricultural intelligence API.",
-    docs_url="/docs" if os.getenv("APP_ENV", "development") != "production" else None,
+    docs_url="/docs" if os.getenv("APP_ENV", "production") == "development" else None,
     redoc_url=None,
     openapi_url="/openapi.json" if os.getenv("APP_ENV", "development") != "production" else None,
     lifespan=lifespan,
