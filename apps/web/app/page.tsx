@@ -1,4 +1,6 @@
-import { WeatherPanel } from "./components/weather-panel";\n\nconst modules = [
+import { WeatherPanel } from "./components/weather-panel";
+
+const modules = [
   { name: "ClimateWatch", description: "Weather observations and seasonal context", state: "Provider connection pending", icon: "/icons/climatewatch.svg" },
   { name: "HarvestGuard", description: "Harvest plans, readiness and produce lots", state: "Foundation", icon: "/icons/harvestguard.svg" },
   { name: "DrySmart", description: "Drying batches and moisture records", state: "Foundation", icon: "/icons/drysmart.svg" },
@@ -61,7 +63,9 @@ export default function Home() {
             </div>
           </section>
 
-          <WeatherPanel />\n\n          <section className="section-heading">
+          <WeatherPanel />
+
+          <section className="section-heading">
             <div><div className="eyebrow">YOUR OPERATIONS</div><h2>Platform modules</h2></div>
             <span className="subtle-tag">Connected data is labelled by source and quality</span>
           </section>
