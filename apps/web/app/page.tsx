@@ -1,0 +1,99 @@
+const modules = [
+  { name: "ClimateWatch", description: "Weather observations and seasonal context", state: "Provider connection pending", icon: "☀" },
+  { name: "HarvestGuard", description: "Harvest plans, readiness and produce lots", state: "Foundation", icon: "🌾" },
+  { name: "DrySmart", description: "Drying batches and moisture records", state: "Foundation", icon: "◉" },
+  { name: "GrainGuard", description: "Storage inspections and stock movement", state: "Foundation", icon: "▤" },
+  { name: "ColdChain", description: "Temperature events and cold storage", state: "Planned", icon: "❄" },
+  { name: "FoodSecure", description: "Inventory, shelf life and loss events", state: "Planned", icon: "✓" },
+  { name: "MarketLink", description: "Buyer discovery and order coordination", state: "Source validation pending", icon: "↗" },
+  { name: "AgroSave Academy", description: "Practical post-harvest learning", state: "Planned", icon: "▣" }
+];
+
+const priorities = [
+  "Capture harvest and produce-lot records",
+  "Record drying measurements with units and method",
+  "Track storage inspections and stock movements",
+  "Document losses with cause, quantity and evidence"
+];
+
+export default function Home() {
+  return (
+    <main className="shell">
+      <aside className="sidebar">
+        <a className="brand" href="#" aria-label="ChengetAi Zim home">
+          <span className="brand-mark">C</span>
+          <span><strong>ChengetAi</strong><small>ZIM · AGROSAVE</small></span>
+        </a>
+        <div className="workspace-label">WORKSPACE</div>
+        <nav aria-label="Main navigation">
+          <a className="nav-link active" href="#overview"><span>⌂</span> Overview</a>
+          <a className="nav-link" href="#modules"><span>▦</span> Operations</a>
+          <a className="nav-link" href="#priorities"><span>◎</span> Field priorities</a>
+          <a className="nav-link" href="#evidence"><span>◫</span> Evidence & sources</a>
+        </nav>
+        <div className="sidebar-bottom">
+          <div className="status-dot" />
+          <span>Development workspace</span>
+          <small>Zimbabwe · Africa/Harare</small>
+        </div>
+      </aside>
+
+      <section className="main-panel" id="overview">
+        <header className="topbar">
+          <div className="breadcrumb">ChengetAi Zim <span>/</span> Overview</div>
+          <div className="top-actions"><span className="country-pill">🇿🇼 Zimbabwe</span><span className="avatar">CZ</span></div>
+        </header>
+
+        <div className="content">
+          <div className="eyebrow">POST-HARVEST INTELLIGENCE PLATFORM</div>
+          <section className="hero">
+            <div className="hero-copy">
+              <h1>Protect every harvest.<br/><em>Preserve its value.</em></h1>
+              <p>One operational workspace for farmers, cooperatives, storage operators and food processors — from harvest to market.</p>
+              <div className="hero-actions"><a className="primary-button" href="#modules">Explore operations <span>→</span></a><a className="text-button" href="#evidence">Our evidence principles</a></div>
+            </div>
+            <div className="hero-art" aria-hidden="true">
+              <div className="sun-disc" />
+              <div className="field field-one" />
+              <div className="field field-two" />
+              <div className="field field-three" />
+              <div className="art-caption"><span>01</span> FARM → STORE → MARKET</div>
+            </div>
+          </section>
+
+          <section className="section-heading">
+            <div><div className="eyebrow">YOUR OPERATIONS</div><h2>Platform modules</h2></div>
+            <span className="subtle-tag">Foundation build · No live integrations yet</span>
+          </section>
+
+          <section className="module-grid" id="modules">
+            {modules.map((module) => (
+              <article className="module-card" key={module.name}>
+                <div className="module-top"><span className="module-icon">{module.icon}</span><span className="module-arrow">↗</span></div>
+                <h3>{module.name}</h3>
+                <p>{module.description}</p>
+                <div className="module-state"><span className="state-dot" />{module.state}</div>
+              </article>
+            ))}
+          </section>
+
+          <section className="lower-grid">
+            <article className="panel-card" id="priorities">
+              <div className="eyebrow">FIRST IMPLEMENTATION MILESTONE</div>
+              <h2>Build the post-harvest record</h2>
+              <p className="panel-intro">Before analytics or AI, establish trusted operational records.</p>
+              <ul className="priority-list">{priorities.map((item, index) => <li key={item}><span>{String(index + 1).padStart(2, "0")}</span>{item}</li>)}</ul>
+            </article>
+            <article className="panel-card evidence-card" id="evidence">
+              <div className="eyebrow">TRUST BY DESIGN</div>
+              <h2>No invented numbers.</h2>
+              <p>Every observation must carry its source, timestamp, unit, method and quality status. Forecasts, measurements, rules and AI explanations remain distinct.</p>
+              <div className="evidence-note"><span>✓</span><div><strong>Evidence-first intelligence</strong><small>Scientific sources and operational records stay traceable.</small></div></div>
+            </article>
+          </section>
+          <footer><span>ChengetAi Zim · AgroSave</span><span>Zimbabwe-first · Built for low-bandwidth realities</span></footer>
+        </div>
+      </section>
+    </main>
+  );
+}
