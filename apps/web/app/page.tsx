@@ -1,4 +1,4 @@
-const modules = [
+import { WeatherPanel } from "./components/weather-panel";\n\nconst modules = [
   { name: "ClimateWatch", description: "Weather observations and seasonal context", state: "Provider connection pending", icon: "/icons/climatewatch.svg" },
   { name: "HarvestGuard", description: "Harvest plans, readiness and produce lots", state: "Foundation", icon: "/icons/harvestguard.svg" },
   { name: "DrySmart", description: "Drying batches and moisture records", state: "Foundation", icon: "/icons/drysmart.svg" },
@@ -45,11 +45,11 @@ export default function Home() {
         </header>
 
         <div className="content">
-          <div className="eyebrow">POST-HARVEST INTELLIGENCE PLATFORM</div>
+          <div className="eyebrow">ZIMBABWE’S POST-HARVEST OPERATING SYSTEM</div>
           <section className="hero">
             <div className="hero-copy">
               <h1>Protect every harvest.<br/><em>Preserve its value.</em></h1>
-              <p>One operational workspace for farmers, cooperatives, storage operators and food processors — from harvest to market.</p>
+              <p>Coordinate harvest, drying, storage and trade with trusted data and practical tools built for Zimbabwe’s food system.</p>
               <div className="hero-actions"><a className="primary-button" href="#modules">Explore operations <span>→</span></a><a className="text-button" href="#evidence">Our evidence principles</a></div>
             </div>
             <div className="hero-art" aria-hidden="true">
@@ -61,9 +61,9 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="section-heading">
+          <WeatherPanel />\n\n          <section className="section-heading">
             <div><div className="eyebrow">YOUR OPERATIONS</div><h2>Platform modules</h2></div>
-            <span className="subtle-tag">Foundation build · No live integrations yet</span>
+            <span className="subtle-tag">Connected data is labelled by source and quality</span>
           </section>
 
           <section className="module-grid" id="modules">
@@ -80,8 +80,8 @@ export default function Home() {
           <section className="lower-grid">
             <article className="panel-card" id="priorities">
               <div className="eyebrow">FIRST IMPLEMENTATION MILESTONE</div>
-              <h2>Build the post-harvest record</h2>
-              <p className="panel-intro">Before analytics or AI, establish trusted operational records.</p>
+              <h2>Make every harvest traceable</h2>
+              <p className="panel-intro">Start with clear records that help teams understand what happened, when it happened and what to do next.</p>
               <ul className="priority-list">{priorities.map((item, index) => <li key={item}><span>{String(index + 1).padStart(2, "0")}</span>{item}</li>)}</ul>
             </article>
             <article className="panel-card evidence-card" id="evidence">
