@@ -1,10 +1,14 @@
 import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from datetime import datetime
 
-from datetime import datetime\n\nfrom fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse\n\nfrom app.integrations.catalog import PROVIDERS\nfrom app.integrations.weather import ProviderUnavailable, climate_daily, forecast
+from fastapi.responses import JSONResponse
+
+from app.integrations.catalog import PROVIDERS
+from app.integrations.weather import ProviderUnavailable, climate_daily, forecast
 
 
 def configured_origins() -> list[str]:
@@ -14,7 +18,6 @@ def configured_origins() -> list[str]:
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-    # External resources are registered here when database/queue adapters are added.
     yield
 
 
@@ -29,10 +32,12 @@ app = FastAPI(
 )
 
 origins = configured_origins()
-if origins:
+origin_regex = os.getenv("CORS_ORIGIN_REGEX") or None
+if origins or origin_regex:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=origins,
+        allow_origin_regex=origin_regex,
         allow_credentials=True,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
         allow_headers=["Authorization", "Content-Type", "Idempotency-Key", "If-Match"],
@@ -47,8 +52,6 @@ async def healthz() -> JSONResponse:
 
 @app.get("/readyz", include_in_schema=False)
 async def readyz() -> JSONResponse:
-    # Readiness must be extended to check PostgreSQL/queue before those dependencies
-    # are introduced. Do not report dependency readiness until it is actually checked.
     return JSONResponse({"status": "ready", "checks": {"application": "ok"}})
 
 
@@ -65,7 +68,10 @@ async def platform_info() -> dict[str, str]:
 
 @app.get("/api/v1/integrations")
 async def integrations() -> dict[str, object]:
-    return {"providers": PROVIDERS, "note": "A listed provider is not necessarily connected or licensed for production use."}
+    return {
+        "providers": PROVIDERS,
+        "note": "A listed provider is not necessarily connected or licensed for production use.",
+    }
 
 
 @app.get("/api/v1/weather/forecast")
@@ -85,7 +91,7 @@ async def climate_history(
     latitude: float = Query(ge=-90, le=90),
     longitude: float = Query(ge=-180, le=180),
     start: str = Query(pattern=r"^\d{8}$"),
-    end: str = Query(pattern=r"^\\d{8}$"),
+    end: str = Query(pattern=r"^\d{8}$"),
 ) -> dict[str, object]:
     try:
         start_date = datetime.strptime(start, "%Y%m%d").date()
