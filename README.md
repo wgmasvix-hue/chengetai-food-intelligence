@@ -1,72 +1,83 @@
-# ChengetAI AgroSave
+# ChengetAi Zim — AgroSave
 
-**Africa's Post-Harvest Loss Prevention and Agricultural Intelligence Platform.**
+**Zimbabwe-first post-harvest operations and agricultural intelligence platform.**
 
-AgroSave helps farmers, cooperatives, storage operators, processors and agricultural organisations prevent post-harvest losses, preserve food quality and protect income.
+ChengetAi Zim helps farmers, cooperatives, aggregators, warehouses, processors, buyers and agricultural institutions improve decisions and coordinate the produce lifecycle:
+
+**Farm → Harvest → Handling → Drying → Storage → Processing → Transport → Marketing.**
 
 ## Product principle
 
-**Prevent losses before they happen.**
+**Prevent losses before they happen. Preserve value after harvest.**
 
-AgroSave supports the produce lifecycle:
+The platform is being developed Zimbabwe-first, with a modular architecture that can later support other African markets. Its first product wedge is operational post-harvest management—not a generic chatbot or unverified commodity marketplace.
 
-Farm → Harvest → Handling → Drying → Storage → Processing → Transport → Marketing.
+## Product modules
 
-## Initial platform capabilities
+- **ClimateWatch** — source-attributed weather observations, forecasts and alerts.
+- **HarvestGuard** — harvest planning, readiness and crop/lot records.
+- **DrySmart** — drying batches, moisture observations and process records.
+- **GrainGuard** — grain lots, inspections, stock movements and storage risk flags.
+- **ColdChain** — cold-room and transport temperature events.
+- **FoodSecure** — inventory, shelf-life, spoilage and loss records.
+- **MarketLink** — buyer discovery, produce listings, offers and order coordination.
+- **AgroSave Academy** — agricultural and post-harvest learning.
+- **AgroSave Professor** — AI learning assistant grounded in reviewed, cited sources.
+- **Post-Harvest Intelligence Engine** — transparent, commodity-specific rules.
+- **Analytics** — verified operational, food-loss and economic indicators.
 
-- ClimateWatch — weather and climate intelligence with source-aware observations.
-- HarvestGuard — harvest planning and readiness records.
-- DrySmart — drying operations and moisture records.
-- GrainGuard — grain storage, inspections and risk monitoring.
-- ColdChain — temperature-controlled storage and transport monitoring.
-- FoodSecure — food inventory, shelf-life and loss records.
-- MarketLink — produce listings, buyer/seller workflows and orders.
-- AgroSave Academy — agricultural and post-harvest learning.
-- AgroSave Professor — AI learning assistant grounded in curated, cited knowledge.
-- Post-Harvest Intelligence Engine — transparent, commodity-specific rules and risk assessments.
-- Analytics — verified measures of food preserved, losses and economic value.
+## Zimbabwe-first product decisions
+
+- Mobile-first, offline-tolerant and low-bandwidth workflows.
+- English first, with Shona and isiNdebele localisation planned.
+- Africa/Harare timezone; Zimbabwe provinces and districts through versioned reference data.
+- USD and ZWG supported as separate currencies; never silently convert or mix them.
+- SI units stored canonically with explicit units and measurement provenance.
+- Initial operational commodities: maize, soybeans and groundnuts; horticulture workflows follow after pilot validation.
+- Integrate with existing market and institutional systems only through verified, authorised interfaces.
+- Farmer participation must be simple and affordable; organisation/cooperative subscriptions are the initial commercial hypothesis.
+
+## Repository status
+
+**This repository currently contains the product brief, architecture overview, roadmap and governance documentation. The runnable application scaffold and production services are not yet implemented.** Do not treat proposed modules as deployed features.
+
+## Documentation
+
+- [Product brief](docs/product/product-brief.md)
+- [Zimbabwe market assessment](docs/research/zimbabwe-market-assessment.md)
+- [Zimbabwe localisation specification](docs/product/zimbabwe-localisation.md)
+- [Architecture overview](docs/architecture/overview.md)
+- [Production readiness standard](docs/architecture/production-readiness.md)
+- [Regulatory and data governance checklist](docs/operations/regulatory-and-data-governance.md)
+- [Development roadmap](docs/roadmap.md)
 
 ## Technology direction
 
-- Web application: Next.js and TypeScript.
-- API: Python and FastAPI.
-- Data: PostgreSQL with PostGIS where geospatial capabilities are required.
-- Quality: automated tests, linting, type checks, migrations and security checks in CI.
-- Deployment: preview environments first; production releases only after verification and explicit approval.
+- Web/PWA: Next.js + TypeScript.
+- API: FastAPI + Python.
+- Database: PostgreSQL; PostGIS where spatial requirements justify it.
+- Background processing: durable queue and workers.
+- File storage: private object storage.
+- Intelligence: versioned, explainable rules separated from generative AI.
+- Delivery: CI, preview/staging, tested migrations, monitored backups and explicit production approval.
 
-Technology versions and deployment topology must be pinned and documented when implementation begins.
+Runtime versions, deployment topology and service-level targets must be pinned and validated before implementation/deployment.
 
-## Repository structure
+## Non-negotiable trust principles
 
-```
-apps/
-  web/                 # Next.js user application
-services/
-  api/                 # FastAPI application
-  intelligence/        # Post-harvest rules and knowledge services
-database/
-  migrations/
-  seeds/
-docs/
-  product/
-  architecture/
-  research/
-  operations/
-tests/
-.github/
-  workflows/
-```
+1. Never invent weather observations, prices, scientific thresholds, standards or impact metrics.
+2. Distinguish measured data, provider forecasts, user submissions, deterministic rule outputs and AI-generated estimates.
+3. Store source, timestamp, location, units, method and quality flags for every observation.
+4. Enforce organisation/farm access boundaries server-side.
+5. Do not expose secrets, production records or sensitive farmer information in Git or test fixtures.
+6. Obtain legal review for Zimbabwe data protection, agricultural marketing, food safety, payments and applicable licensing.
+7. Build and test on feature branches; integrate through pull requests.
+8. No production deployment, DNS change, paid provider activation or destructive data operation without explicit approval.
 
-## Development principles
+## Research and evidence
 
-1. This repository is the source of truth for the fresh AgroSave build.
-2. Do not copy secrets, production data, credentials or private user records into Git.
-3. Never invent weather observations, commodity thresholds, scientific findings or impact metrics.
-4. Distinguish measured data, provider forecasts, rule-based assessments and AI-generated estimates.
-5. Every scientific parameter must carry units, conditions, commodity applicability and a traceable source.
-6. Build and test on feature branches; use pull requests for integration.
-7. Do not deploy to production, alter DNS, or modify shared infrastructure without explicit approval.
+Market statistics and legal references are documented with source links, dates and evidence-quality cautions in the market assessment and governance checklist. Dynamic prices and weather must always show source, location, units and observation time.
 
-## Getting started
+## Development status
 
-See [the architecture](docs/architecture/overview.md), [the product brief](docs/product/product-brief.md) and [the roadmap](docs/roadmap.md). Setup instructions will be added with the first runnable application scaffold.
+See [the roadmap](docs/roadmap.md). The next engineering milestone is the runnable secure platform foundation: web/PWA shell, API, database migrations, identity/organisation model, CI and tenant-isolation tests.
