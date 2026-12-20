@@ -84,7 +84,7 @@ async def weather_forecast(
 async def climate_history(
     latitude: float = Query(ge=-90, le=90),
     longitude: float = Query(ge=-180, le=180),
-    start: str = Query(pattern=r"^\\d{8}$"),
+    start: str = Query(pattern=r"^\d{8}$"),
     end: str = Query(pattern=r"^\\d{8}$"),
 ) -> dict[str, object]:
     try:
