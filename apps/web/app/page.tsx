@@ -1,12 +1,12 @@
 const modules = [
-  { name: "ClimateWatch", description: "Weather observations and seasonal context", state: "Provider connection pending", icon: "☀" },
-  { name: "HarvestGuard", description: "Harvest plans, readiness and produce lots", state: "Foundation", icon: "🌾" },
-  { name: "DrySmart", description: "Drying batches and moisture records", state: "Foundation", icon: "◉" },
-  { name: "GrainGuard", description: "Storage inspections and stock movement", state: "Foundation", icon: "▤" },
-  { name: "ColdChain", description: "Temperature events and cold storage", state: "Planned", icon: "❄" },
-  { name: "FoodSecure", description: "Inventory, shelf life and loss events", state: "Planned", icon: "✓" },
-  { name: "MarketLink", description: "Buyer discovery and order coordination", state: "Source validation pending", icon: "↗" },
-  { name: "AgroSave Academy", description: "Practical post-harvest learning", state: "Planned", icon: "▣" }
+  { name: "ClimateWatch", description: "Weather observations and seasonal context", state: "Provider connection pending", icon: "/icons/climatewatch.svg" },
+  { name: "HarvestGuard", description: "Harvest plans, readiness and produce lots", state: "Foundation", icon: "/icons/harvestguard.svg" },
+  { name: "DrySmart", description: "Drying batches and moisture records", state: "Foundation", icon: "/icons/drysmart.svg" },
+  { name: "GrainGuard", description: "Storage inspections and stock movement", state: "Foundation", icon: "/icons/grainguard.svg" },
+  { name: "ColdChain", description: "Temperature events and cold storage", state: "Planned", icon: "/icons/coldchain.svg" },
+  { name: "FoodSecure", description: "Inventory, shelf life and loss events", state: "Planned", icon: "/icons/foodsecure.svg" },
+  { name: "MarketLink", description: "Buyer discovery and order coordination", state: "Source validation pending", icon: "/icons/marketlink.svg" },
+  { name: "AgroSave Academy", description: "Practical post-harvest learning", state: "Planned", icon: "/icons/agrosave-academy.svg" }
 ];
 
 const priorities = [
@@ -21,8 +21,8 @@ export default function Home() {
     <main className="shell">
       <aside className="sidebar">
         <a className="brand" href="#" aria-label="ChengetAi Zim home">
-          <span className="brand-mark">C</span>
-          <span><strong>ChengetAi</strong><small>ZIM · AGROSAVE</small></span>
+          <img className="brand-logo" src="/brand/chengetai-mark.svg" alt="" width="42" height="42" />
+          <span><strong>ChengetAi Zim</strong><small>AGROSAVE</small></span>
         </a>
         <div className="workspace-label">WORKSPACE</div>
         <nav aria-label="Main navigation">
@@ -69,7 +69,7 @@ export default function Home() {
           <section className="module-grid" id="modules">
             {modules.map((module) => (
               <article className="module-card" key={module.name}>
-                <div className="module-top"><span className="module-icon">{module.icon}</span><span className="module-arrow">↗</span></div>
+                <div className="module-top"><span className="module-icon"><img src={module.icon} alt="" width="34" height="34" /></span><span className="module-arrow">↗</span></div>
                 <h3>{module.name}</h3>
                 <p>{module.description}</p>
                 <div className="module-state"><span className="state-dot" />{module.state}</div>
