@@ -4,7 +4,8 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "ChengetAi Zim | AgroSave",
   description: "Zimbabwe-first post-harvest operations and agricultural intelligence.",
-  applicationName: "ChengetAi Zim"
+  applicationName: "ChengetAi Zim",
+  icons: { icon: "/brand/chengetai-mark.svg", shortcut: "/brand/chengetai-mark.svg", apple: "/brand/chengetai-mark.svg" }
 };
 
 export const viewport: Viewport = {
